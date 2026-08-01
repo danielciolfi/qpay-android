@@ -1,10 +1,10 @@
 package com.qpay.checkout
 
 import android.os.Bundle
-import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.viewModels
 import androidx.lifecycle.lifecycleScope
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
@@ -28,7 +28,11 @@ class CheckoutActivity : ComponentActivity() {
     }
 
     private fun showError(message: String) {
-        Toast.makeText(this, message, Toast.LENGTH_LONG).show()
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.checkout_error_title)
+            .setMessage(message)
+            .setPositiveButton(R.string.action_ok, null)
+            .show()
     }
 
     private fun finishWithSuccess(transactionId: String) {
